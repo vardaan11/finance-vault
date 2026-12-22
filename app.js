@@ -1666,6 +1666,7 @@ function openSettingsModal() {
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
       <button type="button" id="exportEncBtn" class="btn btn-ghost btn-sm">⬇ Export Encrypted (.enc.json)</button>
       <button type="button" id="importEncBtn" class="btn btn-ghost btn-sm">⬆ Import Encrypted Backup</button>
+      <button type="button" id="downloadOfflineBtn" class="btn btn-ghost btn-sm">⬇ Download Offline App (.html)</button>
       <input type="file" id="settingsImportFile" accept=".json" class="hidden" />
     </div>
 
@@ -1733,6 +1734,31 @@ function openSettingsModal() {
       a.download = `finance-vault-${todayISO()}.enc.json`;
       a.click();
       URL.revokeObjectURL(a.href);
+    };
+
+    body.querySelector("#downloadOfflineBtn").onclick = async () => {
+      try {
+        const [htmlRes, cssRes, jsRes] = await Promise.all([
+          fetch("./index.html"),
+          fetch("./styles.css"),
+          fetch("./app.js"),
+        ]);
+        if (!htmlRes.ok || !cssRes.ok || !jsRes.ok) throw new Error("Must run from hosted server to bundle.");
+        const [htmlTxt, cssTxt, jsTxt] = await Promise.all([htmlRes.text(), cssRes.text(), jsRes.text()]);
+        const safeJs = jsTxt.replace(/<\/script>/gi, "<\\/script>");
+        const bundled = htmlTxt
+          .replace(/<link\s+rel="stylesheet"\s+href="\.\/styles\.css"\s*\/?>/i, `<style>\n${cssTxt}\n</style>`)
+          .replace(/<script\s+src="\.\/app\.js"\s*><\/script>/i, `<script>\n${safeJs}\n</script>`);
+        const blob = new Blob([bundled], { type: "text/html" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `finance-vault-offline-${todayISO()}.html`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast("Standalone offline HTML downloaded.");
+      } catch (err) {
+        toast(`Offline bundle failed: ${err.message}`, 4000);
+      }
     };
 
     body.querySelector("#importEncBtn").onclick = () => body.querySelector("#settingsImportFile").click();
