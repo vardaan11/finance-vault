@@ -601,10 +601,12 @@ async function refreshAllMarketData() {
       const m = await res.json();
       if (m.goldPerGram || m.silverPerGram) {
         VAULT.marketCache.metals = {
-          asOf: m.asOf || new Date().toISOString(),
-          goldPerGram: { ...VAULT.marketCache.metals.goldPerGram, ...(m.goldPerGram || {}) },
-          silverPerGram: { ...VAULT.marketCache.metals.silverPerGram, ...(m.silverPerGram || {}) },
-        };
+           asOf: m.asOf || new Date().toISOString(),
+           source: m.source || "Live Feed",
+           rateDate: m.rateDate || "",
+           goldPerGram: { ...VAULT.marketCache.metals.goldPerGram, ...(m.goldPerGram || {}) },
+           silverPerGram: { ...VAULT.marketCache.metals.silverPerGram, ...(m.silverPerGram || {}) },
+         };
         statuses.push("Metals OK");
       }
     }
@@ -1239,7 +1241,7 @@ function renderMetals() {
       <div class="card"><div class="card-title">Gold 24K (999)</div><div class="big-val warn">${fmtINR(mc.goldPerGram?.["24K"])}/g</div></div>
       <div class="card"><div class="card-title">Gold 22K (916)</div><div class="big-val warn">${fmtINR(mc.goldPerGram?.["22K"])}/g</div></div>
       <div class="card"><div class="card-title">Silver 999</div><div class="big-val accent">₹${fmtNum(mc.silverPerGram?.["999"], 2)}/g</div></div>
-      <div class="card"><div class="card-title">Rates Updated</div><div class="sub-val" style="margin-top:0.5rem">${esc(mc.asOf ? new Date(mc.asOf).toLocaleString("en-IN") : "Manual / Not Set")}</div></div>
+      <div class="card"><div class="card-title">Rates Updated</div><div class="sub-val" style="margin-top:0.45rem">${esc(mc.asOf ? new Date(mc.asOf).toLocaleString("en-IN") : "Manual / Not Set")}<br/><span>${esc(mc.source || "")}${mc.rateDate ? ` (${esc(mc.rateDate)})` : ""}</span></div></div>
     </div>
 
     <div class="table-wrap">
