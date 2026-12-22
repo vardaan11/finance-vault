@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Vault</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- AUTH / LOCK SCREEN -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand-dot"></div>
+        <h1>Finance Vault</h1>
+      </div>
+      <p id="authSubtitle" class="muted">Zero-knowledge offline-first asset tracker (AES-256-GCM).</p>
+
+      <form id="authForm" autocomplete="off">
+        <label for="authPassword">Master Password</label>
+        <input id="authPassword" type="password" required minlength="6" placeholder="Enter master password" />
+
+        <div id="authConfirmWrap" class="hidden">
+          <label for="authConfirm">Confirm Master Password</label>
+          <input id="authConfirm" type="password" placeholder="Re-enter master password" />
+        </div>
+
+        <div id="authError" class="error-text"></div>
+        <button id="authSubmitBtn" type="submit" class="btn btn-primary full">Unlock Vault</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <div class="auth-actions">
+        <button id="authImportBtn" type="button" class="btn btn-ghost full">Import Encrypted Vault (.enc.json)</button>
+        <input id="authImportFile" type="file" accept=".json" class="hidden" />
+        <button id="authResetBtn" type="button" class="btn btn-danger-ghost full hidden">Wipe Local Vault &amp; Start Fresh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-dot"></div>
+        <strong>Finance Vault</strong>
+        <select id="ownerFilter" aria-label="Filter by owner"></select>
+      </div>
+      <div class="topbar-right">
+        <span id="syncStatusBadge" class="pill pill-muted">Local Only</span>
+        <button id="refreshMarketBtn" class="btn btn-ghost btn-sm" title="Refresh live FD rates, MF NAVs &amp; Metals">↻ Refresh Rates</button>
+        <button id="settingsBtn" class="btn btn-ghost btn-sm">⚙ Settings</button>
+        <button id="lockBtn" class="btn btn-danger-ghost btn-sm">Lock</button>
+      </div>
+    </header>
+
+    <nav class="tabbar" id="tabBar">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="banks">Banks (5)</button>
+      <button class="tab-btn" data-tab="fds">FDs &amp; Optimiser</button>
+      <button class="tab-btn" data-tab="mf">Mutual Funds</button>
+      <button class="tab-btn" data-tab="metals">Gold &amp; Silver</button>
+      <button class="tab-btn" data-tab="ppf">PPF</button>
+      <button class="tab-btn" data-tab="epf">EPF</button>
+    </nav>
+
+    <main id="tabContent" class="main-content"></main>
+  </div>
+
+  <!-- SHARED MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button id="modalCloseBtn" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
