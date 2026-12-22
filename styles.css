@@ -133,7 +133,7 @@ input[type="checkbox"] { width: auto; accent-color: var(--accent); }
   background: var(--card); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 1rem;
 }
-.card + .card, .card-gap { margin-top: 1rem; }
+.card-gap { margin-top: 1rem; }
 .card-hero { border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(180deg, #1e293b, #162235); }
 .card-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .big-val { font-size: 1.65rem; font-weight: 700; margin: 0.3rem 0 0.15rem; font-variant-numeric: tabular-nums; }
