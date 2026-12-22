@@ -1238,7 +1238,7 @@ function renderMetals() {
     <div class="grid grid-4" style="margin-bottom:1rem">
       <div class="card"><div class="card-title">Gold 24K (999)</div><div class="big-val warn">${fmtINR(mc.goldPerGram?.["24K"])}/g</div></div>
       <div class="card"><div class="card-title">Gold 22K (916)</div><div class="big-val warn">${fmtINR(mc.goldPerGram?.["22K"])}/g</div></div>
-      <div class="card"><div class="card-title">Silver 999</div><div class="big-val accent">${fmtINR(mc.silverPerGram?.["999"])}/g</div></div>
+      <div class="card"><div class="card-title">Silver 999</div><div class="big-val accent">₹${fmtNum(mc.silverPerGram?.["999"], 2)}/g</div></div>
       <div class="card"><div class="card-title">Rates Updated</div><div class="sub-val" style="margin-top:0.5rem">${esc(mc.asOf ? new Date(mc.asOf).toLocaleString("en-IN") : "Manual / Not Set")}</div></div>
     </div>
 
